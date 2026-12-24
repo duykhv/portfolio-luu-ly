@@ -1,0 +1,53 @@
+/* Thẻ khách quen */
+.card { background: var(--lav-l); border: var(--line); border-radius: 26px; padding: 18px 24px 16px; margin-bottom: 28px; box-shadow: 0 6px 0 var(--brown); position: relative; }
+.card-t { font: 800 1.35rem/1.2 var(--head); color: var(--plum); }
+.card .facts { margin: 4px 0 14px; } .card .facts div { border-color: #9C8CDB; } .card .facts dt { color: #4A3B80; }
+.stamps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+.stamps button { position: relative; aspect-ratio: 1; min-width: 44px; padding: 0; border: 2.5px dashed #7C6BC9; border-radius: 50%; background: #F1EDFF; }
+.stamps button:hover { background: var(--butter); }
+.stamps i { font: 800 1.4rem/1 var(--head); color: #6655B8; }
+.stamps svg { position: absolute; inset: -4px; width: calc(100% + 8px); color: #A3283E; opacity: 0; transform: scale(2.2) rotate(var(--r)); }
+.stamps .on { background: #fff; border-color: transparent; } .stamps .on i { opacity: 0; } .stamps .on svg { opacity: 1; transform: rotate(var(--r)); transition: transform .28s cubic-bezier(.5, 0, .9, .5), opacity .1s; }
+.card-n { margin-top: 12px; font-weight: 700; color: var(--plum); }
+.toast { position: fixed; left: 50%; bottom: 24px; z-index: 12; translate: -50% 140px; visibility: hidden; background: var(--milk); border: var(--line); border-radius: 18px; padding: 12px 22px; font: 700 1.15rem/1.3 var(--head); width: max-content; max-width: calc(100% - 32px); text-align: center; transition: translate .35s cubic-bezier(.2, .9, .3, 1), visibility 0s .35s; }
+.toast.on { translate: -50% 0; visibility: visible; transition: translate .35s cubic-bezier(.2, .9, .3, 1); }
+.lap .roam.an { opacity: 0; }
+
+/* Múc pudding */
+.cup { position: relative; }
+.bite { display: none; } .eaten .bite { display: inline; }
+.cup .spoon { position: absolute; width: 52px; left: 50%; top: 0; opacity: 0; pointer-events: none; transform: translate(80px, -70px) rotate(215deg); }
+.cup:hover .spoon { transform: translate(80px, -70px) rotate(215deg); }
+.bit { opacity: 0; }
+.cup.scoop .spoon { animation: xuc .8s cubic-bezier(.4, 0, .3, 1); } .cup.scoop .bit { animation: mieng .8s step-end; }
+@keyframes xuc { 0% { opacity: 0; transform: translate(84px, -70px) rotate(215deg); } 15% { opacity: 1; } 42% { opacity: 1; transform: translate(34px, -6px) rotate(225deg); } 58% { transform: translate(38px, 2px) rotate(262deg); } 85% { opacity: 1; } 100% { opacity: 0; transform: translate(90px, -60px) rotate(290deg); } }
+@keyframes mieng { 0% { opacity: 0; } 45% { opacity: 1; } 100% { opacity: 1; } }
+
+/* Góc tiếng Anh */
+.word { position: absolute; left: 50%; top: 12px; translate: -50% 0; white-space: nowrap; background: var(--plum); color: #fff; border-radius: 12px; padding: 5px 12px; font-size: .98rem; font-weight: 600; opacity: 0; scale: .8; transition: opacity .15s, scale .15s; pointer-events: none; z-index: 2; }
+.word b { color: var(--butter); font: 800 1.1rem/1 var(--head); margin-right: 4px; }
+.cup:focus-visible .word { opacity: 1; scale: 1; }
+@media (hover: hover) { .cup:hover .word { opacity: 1; scale: 1; } }
+.cup.scoop .word { opacity: 0; }
+.d-en { margin-top: 10px; font-weight: 600; } .d-en b { font: 800 1.25rem/1 var(--head); } .d-en button { margin-left: 6px; background: var(--milk); border: 2px solid var(--brown); border-radius: 12px; font-weight: 700; padding: 6px 12px; min-height: 40px; } .d-en button:hover { background: var(--butter); }
+
+/* Bếp */
+.sum { background: linear-gradient(#F8E19A 0 0) 0 0 / 100% 2px, linear-gradient(#F8E19A 0 0) 0 0 / 2px 100%, var(--custard); background-image: linear-gradient(#F6DF98 2px, transparent 2px), linear-gradient(90deg, #F6DF98 2px, transparent 2px); background-size: 72px 72px; background-color: var(--custard); }
+.kitchen { align-self: start; }
+.scene { grid-area: 1 / 1; width: min(440px, 100%); max-height: calc(100svh - 190px); height: auto; overflow: visible; display: block; }
+.scene .mould { width: auto; transform-box: fill-box; transform-origin: 50% 50%; }
+.kitchen .served { grid-area: 1 / 1; align-self: end; width: 58%; max-width: 250px; margin-bottom: 7%; }
+.over { transform: scaleY(0); transform-box: fill-box; transform-origin: 50% 0; opacity: 0; transition: transform 1s cubic-bezier(.3, 0, .2, 1) .35s, opacity .1s .35s; } .full .over { transform: none; opacity: 1; }
+.flow { transform-box: fill-box; transform-origin: 50% 0; opacity: 0; } .yolk, .drops circle { opacity: 0; }
+.hl, .hr { opacity: 0; transition: transform .3s; } .crack .whole { opacity: 0; } .crack .hl, .crack .hr { opacity: 1; } .crack .hl { transform: translate(-16px, 0) rotate(-24deg); } .crack .hr { transform: translate(16px, 0) rotate(24deg); }
+.swing { transform-box: fill-box; transform-origin: 50% 0; animation: lac 3.4s ease-in-out infinite alternate; } .swing.b { animation-duration: 2.7s; animation-direction: alternate-reverse; }
+.cloud { animation: may 14s ease-in-out infinite alternate; }
+@keyframes lac { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@keyframes may { to { transform: translateX(70px); } }
+@media (max-width: 860px) { .scene { max-height: none; width: min(400px, 100%); } }
+@media (max-width: 560px) { .card { padding: 16px 16px 14px; } .stamps { grid-template-columns: repeat(3, 72px); justify-content: space-between; } .word { font-size: .85rem; padding: 4px 8px; white-space: normal; width: max-content; max-width: 150px; top: 4px; } .cup .spoon { width: 42px; } }
+@media (prefers-reduced-motion: reduce) { .stamps svg { transition: none; } }
+
+/* Thìa chỉ hiện lúc múc, không làm trang rộng ra */
+html { overflow-x: clip; } .inside { overflow: clip; }
+.cup .spoon { display: none; } .cup.scoop .spoon { display: block; }
